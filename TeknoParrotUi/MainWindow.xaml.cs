@@ -3,6 +3,7 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -25,25 +26,20 @@ namespace TeknoParrotUi
     /// </summary>
     public partial class MainWindow : Window
     {
-        public static TeknoParrotOnline TpOnline = new TeknoParrotOnline();
-        private readonly About _about = new About();
         private readonly Library _library;
-        private readonly Patreon _patron = new Patreon();
         private readonly AddGame _addGame;
-        private UpdaterDialog _updater;
         private bool _showingDialog;
         private bool _allowClose;
         public bool _updaterComplete = false;
-        public List<GitHubUpdates> updates = new List<GitHubUpdates>();
 
         public MainWindow()
         {
+            redistAndDirectXCheck();
             InitializeComponent();
             Directory.CreateDirectory("Icons");
             _library = new Library(contentControl);
             _addGame = new AddGame(contentControl, _library);
             contentControl.Content = _library;
-            versionText.Text = GameVersion.CurrentVersion;
             Title = "TeknoParrot UI " + GameVersion.CurrentVersion;
 
             SaveCompleteSnackbar.VerticalAlignment = VerticalAlignment.Top;
@@ -53,17 +49,123 @@ namespace TeknoParrotUi
         }
 
         //this is a WIP, not working yet
-        public void redistCheck()
+        public void redistAndDirectXCheck()
         {
-            if (MessageBox.Show("It appears that this is your first time starting TeknoParrot, it is highly recommended that you install all the Visual C++ Runtimes for the highest compatibility with games. If you would like TeknoParrot to download and install them for you, click Yes, otherwise click No. If you're not sure if you have them all installed, click Yes.", "Missing redistributables", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.No)
+            string systemDir = Environment.SystemDirectory; // System32
+            string sysWOW64Dir = Environment.GetFolderPath(Environment.SpecialFolder.SystemX86); // SysWOW64
+
+            bool hasRedist = true;
+            bool hasDirectX = true;
+
+            string redistFile = "msvcp100.dll";
+            string directXFile = "D3DCompiler_43.dll";
+            
+            if (Environment.Is64BitOperatingSystem)
             {
-                Debug.WriteLine("user chose no, not gonna download them");
+                if (!File.Exists(Path.Combine(sysWOW64Dir, redistFile)))
+                {
+                    hasRedist = false;
+                }
+
+                if (!File.Exists(Path.Combine(sysWOW64Dir, directXFile)))
+                {
+                    hasDirectX = false;
+                }
             }
             else
             {
-                Debug.WriteLine("user chose yes, AAAAAAAAAA");
+                if (!File.Exists(Path.Combine(systemDir, redistFile)))
+                {
+                    hasRedist = false;
+                }
 
+                if (!File.Exists(Path.Combine(systemDir, redistFile)))
+                {
+                    hasDirectX = false;
+                }
+            }
 
+            if (!hasRedist || !hasDirectX)
+            { 
+                if (MessageBox.Show(
+                    "It appears that your system is currently missing Visual C++ Redistributable Runtimes and/or DirectX.\n\n" +
+                    "It is highly recommended that you install them for maximum compatibility with games.\n\n" +
+                    "Would you like the program to download and install them for you?\n\n" + 
+                    "Press NO does not guarantee your game can run",
+                    "Missing Dependencies",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) == MessageBoxResult.Yes)
+                {
+                    Debug.WriteLine("User chose YES ¡ª starting download/install process...");
+                    string commands = "";
+                    if (!hasRedist)
+                    {
+                        commands = @"
+                        @echo off
+                        cd /d ""%TEMP%""
+                        echo Downloading Visual C++ AIO...
+                        powershell -c ""(New-Object System.Net.WebClient).DownloadFile('https://github.com/abbodi1406/vcredist/releases/latest/download/VisualCppRedist_AIO_x86_x64.exe','vcredist_aio.exe')""
+                        echo Installing Visual C++ Redistributables...
+                        vcredist_aio.exe /y
+                        del vcredist_aio.exe /Q
+                        echo Done.
+                        echo Please relaunch TeknoParrotUi manually if it doesn't launch & pause
+                        ";
+                    }
+                    else if (!hasDirectX)
+                    {
+                        commands = @"
+                        @echo off
+                        cd /d ""%TEMP%""
+                        echo Downloading DirectX...
+                        powershell -c ""(New-Object System.Net.WebClient).DownloadFile('https://download.microsoft.com/download/1/7/1/1718CCC4-6315-4D8E-9543-8E28A4E18C4C/dxwebsetup.exe','dxwebsetup.exe')""
+                       echo Installing DirectX...
+                        dxwebsetup.exe /Q
+                        echo Delete downloaded files...
+                        del dxwebsetup.exe /Q
+                        echo Done.
+                        echo Please relaunch TeknoParrotUi manually if it doesn't launch & pause
+                        ";
+                    }
+                    else
+                    {
+                        commands = @"
+                        @echo off
+                        cd /d ""%TEMP%""
+                        echo Downloading DirectX...
+                        powershell -c ""(New-Object System.Net.WebClient).DownloadFile('https://download.microsoft.com/download/1/7/1/1718CCC4-6315-4D8E-9543-8E28A4E18C4C/dxwebsetup.exe','dxwebsetup.exe')""
+                        echo Downloading Visual C++ AIO...
+                        powershell -c ""(New-Object System.Net.WebClient).DownloadFile('https://github.com/abbodi1406/vcredist/releases/latest/download/VisualCppRedist_AIO_x86_x64.exe','vcredist_aio.exe')""
+                        echo Installing DirectX...
+                        dxwebsetup.exe /Q
+                        echo Installing Visual C++ Redistributables...
+                        vcredist_aio.exe /y
+                        echo Delete downloaded files...
+                        del dxwebsetup.exe /Q
+                        del vcredist_aio.exe /Q
+                        echo Done.
+                        echo Please relaunch TeknoParrotUi manually if it doesn't launch & pause
+                        ";
+                    }
+
+                    // Save to a temporary batch file so CMD runs everything cleanly
+                    string batchPath = Path.Combine(Path.GetTempPath(), "install_deps.bat");
+                    File.WriteAllText(batchPath, commands);
+
+                    // Run the batch file and wait until it finishes
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = "cmd.exe",
+                        Arguments = "/C \"" + batchPath + "\"",
+                        CreateNoWindow = false,
+                        UseShellExecute = false
+                    })?.WaitForExit();
+                    File.Delete(batchPath);
+                }
+                else
+                {
+                    Debug.WriteLine("User chose NO ¡ª skipping install.");
+                }
             }
         }
 
@@ -73,24 +175,12 @@ namespace TeknoParrotUi
         }
 
         /// <summary>
-        /// Loads the about screen
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void BtnAbout(object sender, RoutedEventArgs e)
-        {
-            _about.UpdateVersions();
-            contentControl.Content = _about;
-        }
-
-        /// <summary>
         /// Loads the library screen
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void BtnLibrary(object sender, RoutedEventArgs e)
         {
-            _library.UpdatePatronText();
             contentControl.Content = _library;
         }
 
@@ -122,7 +212,7 @@ namespace TeknoParrotUi
             var txt1 = new TextBlock
             {
                 HorizontalAlignment = HorizontalAlignment.Center,
-                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(App.IsPatreon() ? (Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030") : "#303030")),
+                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030")),
                 Margin = new Thickness(4),
                 TextWrapping = TextWrapping.WrapWithOverflow,
                 FontSize = 18,
@@ -133,7 +223,7 @@ namespace TeknoParrotUi
             dck.Children.Add(new Button()
             {
                 Style = Application.Current.FindResource("MaterialDesignFlatButton") as Style,
-                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(App.IsPatreon() ? (Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030") : "#303030")),
+                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030")),
                 Width = 115,
                 Height = 30,
                 Margin = new Thickness(5),
@@ -144,7 +234,7 @@ namespace TeknoParrotUi
             dck.Children.Add(new Button()
             {
                 Style = Application.Current.FindResource("MaterialDesignFlatButton") as Style,
-                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(App.IsPatreon() ? (Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030") : "#303030")),
+                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Lazydata.ParrotData.UiDarkMode ? "#FFFFFF" : "#303030")),
                 Width = 115,
                 Height = 30,
                 Margin = new Thickness(5),
@@ -156,7 +246,7 @@ namespace TeknoParrotUi
             var stk = new StackPanel
             {
                 Width = 250,
-                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(App.IsPatreon() ? (Lazydata.ParrotData.UiDarkMode ? "#303030" : "#FFFFFF") : "#FFFFFF"))
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Lazydata.ParrotData.UiDarkMode ? "#303030" : "#FFFFFF"))
             };
             stk.Children.Add(txt1);
             stk.Children.Add(dck);
@@ -456,15 +546,6 @@ namespace TeknoParrotUi
                     }
 
                     Debug.WriteLine($"{component.name} - local: {localVersionString} | online: {onlineVersionString} | needs update? {needsUpdate}");
-
-                    if (needsUpdate)
-                    {
-                       var gh = new GitHubUpdates(component, githubRelease, localVersionString, onlineVersionString);
-                       if (!updates.Exists(x => x._componentUpdated.name == gh._componentUpdated.name))
-                       {
-                           updates.Add(gh);
-                       }
-                    }
                 }
                 else
                 {
@@ -474,50 +555,6 @@ namespace TeknoParrotUi
             catch (Exception ex)
             {
                 throw ex;
-            }
-        }
-
-        public async void checkForUpdates(bool secondTime)
-        {
-            bool exception = false;
-
-            if (secondTime)
-            {
-                foreach (UpdaterComponent com in components)
-                {
-                    com._localVersion = null;
-                }
-
-                secondTime = false;
-            }
-            if (Lazydata.ParrotData.CheckForUpdates)
-            {
-                Application.Current.Windows.OfType<MainWindow>().Single().ShowMessage("Checking for updates...");
-                foreach (UpdaterComponent component in components)
-                {
-                    try
-                    {
-                        await CheckGithub(component);
-                    }
-                    catch (Exception ex)
-                    {
-                        exception = true;
-                        Application.Current.Windows.OfType<MainWindow>().Single().ShowMessage($"Error checking for updates for {component.name}:\n{ex.Message}");
-                    }
-                }
-            }
-            if (updates.Count > 0)
-            {
-                Application.Current.Windows.OfType<MainWindow>().Single().ShowMessage("Updates are available!\nSelect \"Install Updates\" from the menu on the left hand side!");
-                _updater = new UpdaterDialog(updates, contentControl, _library);
-                updateButton.Visibility = Visibility.Visible;
-
-
-            }
-            else if (!exception)
-            {
-                Application.Current.Windows.OfType<MainWindow>().Single().ShowMessage("No updates found.");
-                updateButton.Visibility = Visibility.Hidden;
             }
         }
 
@@ -532,7 +569,6 @@ namespace TeknoParrotUi
 #if DEBUG
             //checkForUpdates(false);
 #elif !DEBUG
-            checkForUpdates(false);
 #endif
 
             if (Lazydata.ParrotData.UseDiscordRPC)
@@ -553,21 +589,6 @@ namespace TeknoParrotUi
             contentControl.Content = _addGame;
         }
 
-        /// <summary>
-        /// Loads the patreon screen
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void BtnPatreon(object sender, RoutedEventArgs e)
-        {
-            contentControl.Content = _patron;
-        }
-
-        private void BtnTPOnline(object sender, RoutedEventArgs e)
-        {
-            contentControl.Content = TpOnline;
-        }
-
         private void ColorZone_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (WindowState == WindowState.Maximized)
@@ -584,15 +605,10 @@ namespace TeknoParrotUi
             WindowState = WindowState.Minimized;
         }
         
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void BtnDwPaTool(object sender, RoutedEventArgs e)
         {
-            contentControl.Content = _updater;
-        }
-
-        private void BtnDebug(object sender, RoutedEventArgs e)
-        {
-            ModMenu mm = new ModMenu(contentControl,_library);
-            contentControl.Content = mm;
+            contentControl.Content = _library;
+            Process.Start("https://mega.nz/folder/3H4AwbYC#p2IbY4Udgx44PvK1bDTcsw");
         }
     }
 }

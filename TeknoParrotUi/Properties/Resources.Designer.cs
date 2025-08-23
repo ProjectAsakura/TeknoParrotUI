@@ -61,15 +61,6 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to By Reaver, NTAuthority, avail and the community.
-        /// </summary>
-        public static string AboutCredits {
-            get {
-                return ResourceManager.GetString("AboutCredits", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Add Game.
         /// </summary>
         public static string AddGame {
@@ -106,42 +97,6 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Download Cancelled.
-        /// </summary>
-        public static string DownloaderCancelled {
-            get {
-                return ResourceManager.GetString("DownloaderCancelled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Download Complete.
-        /// </summary>
-        public static string DownloaderComplete {
-            get {
-                return ResourceManager.GetString("DownloaderComplete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Downloading.
-        /// </summary>
-        public static string DownloaderDownloading {
-            get {
-                return ResourceManager.GetString("DownloaderDownloading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error Downloading.
-        /// </summary>
-        public static string DownloaderError {
-            get {
-                return ResourceManager.GetString("DownloaderError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Error.
         /// </summary>
         public static string Error {
@@ -160,7 +115,7 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TeknoParrotUI seems to already be running, want to close it?.
+        ///   Looks up a localized string similar to TeknoParrotUi seems to already be running, want to close it?.
         /// </summary>
         public static string ErrorAlreadyRunning {
             get {
@@ -218,15 +173,6 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Master server is offline..
-        /// </summary>
-        public static string ErrorMasterServerOffline {
-            get {
-                return ResourceManager.GetString("ErrorMasterServerOffline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Seems you have extracted me to the directory of old TeknoParrot. Please extract me to a new directory instead!.
         /// </summary>
         public static string ErrorOldTeknoParrotDirectory {
@@ -236,7 +182,7 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Seems like this is first time you are running TeknoParrotUi, please set emulation settings..
+        ///   Looks up a localized string similar to Seems like this is first time you are running TeknoParrotUi, please setup a version to play with..
         /// </summary>
         public static string FirstRun {
             get {
@@ -421,6 +367,15 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Third game location not set! Please set it in Game Settings..
+        /// </summary>
+        public static string LibraryGameLocation3NotSet {
+            get {
+                return ResourceManager.GetString("LibraryGameLocation3NotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Game location not set! Please set it in Game Settings..
         /// </summary>
         public static string LibraryGameLocationNotSet {
@@ -468,16 +423,7 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to OPEN WIKI.
-        /// </summary>
-        public static string LibraryMoreInfo {
-            get {
-                return ResourceManager.GetString("LibraryMoreInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Seems like you are not running TeknoParrotUI as Administrator! The game {0} requires the UI to be running as Administrator to function properly. Continue?.
+        ///   Looks up a localized string similar to Seems like you are not running TeknoParrotUi as Administrator! The game {0} requires the UI to be running as Administrator to function properly. Continue?.
         /// </summary>
         public static string LibraryNeedsAdmin {
             get {
@@ -486,7 +432,7 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You have no games set up. Do you want to add one now?.
+        ///   Looks up a localized string similar to You have no Wangan version set up. Do you want to set one now?.
         /// </summary>
         public static string LibraryNoGames {
             get {
@@ -513,33 +459,6 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Test Menu.
-        /// </summary>
-        public static string LibraryTestMenu {
-            get {
-                return ResourceManager.GetString("LibraryTestMenu", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Toggle test mode..
-        /// </summary>
-        public static string LibraryToggleTestMode {
-            get {
-                return ResourceManager.GetString("LibraryToggleTestMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VERIFY GAME.
-        /// </summary>
-        public static string LibraryVerifyGame {
-            get {
-                return ResourceManager.GetString("LibraryVerifyGame", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to About.
         /// </summary>
         public static string MainAbout {
@@ -554,6 +473,15 @@ namespace TeknoParrotUi.Properties {
         public static string MainAreYouSure {
             get {
                 return ResourceManager.GetString("MainAreYouSure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PA Tool.
+        /// </summary>
+        public static string MainDwPaTool {
+            get {
+                return ResourceManager.GetString("MainDwPaTool", resourceCulture);
             }
         }
         
@@ -585,74 +513,11 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TeknoParrot Online.
-        /// </summary>
-        public static string MainTPOnline {
-            get {
-                return ResourceManager.GetString("MainTPOnline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No.
         /// </summary>
         public static string No {
             get {
                 return ResourceManager.GetString("No", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Become A Patron!.
-        /// </summary>
-        public static string PatreonBecomeAPatron {
-            get {
-                return ResourceManager.GetString("PatreonBecomeAPatron", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to DeRegister Patreon Key.
-        /// </summary>
-        public static string PatreonDeregisterKey {
-            get {
-                return ResourceManager.GetString("PatreonDeregisterKey", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error from other process:.
-        /// </summary>
-        public static string PatreonError {
-            get {
-                return ResourceManager.GetString("PatreonError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The Patreon Key must not be blank.
-        /// </summary>
-        public static string PatreonMustNotBeBlank {
-            get {
-                return ResourceManager.GetString("PatreonMustNotBeBlank", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Register Patreon Key.
-        /// </summary>
-        public static string PatreonRegisterKey {
-            get {
-                return ResourceManager.GetString("PatreonRegisterKey", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Status:.
-        /// </summary>
-        public static string PatreonStatus {
-            get {
-                return ResourceManager.GetString("PatreonStatus", resourceCulture);
             }
         }
         
@@ -702,6 +567,15 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exit Game Key.
+        /// </summary>
+        public static string SettingsExitGameKey {
+            get {
+                return ResourceManager.GetString("SettingsExitGameKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Full Axis Brake.
         /// </summary>
         public static string SettingsFullBrake {
@@ -716,6 +590,15 @@ namespace TeknoParrotUi.Properties {
         public static string SettingsFullGas {
             get {
                 return ResourceManager.GetString("SettingsFullGas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Global Hot keys.
+        /// </summary>
+        public static string SettingsGlobalHotkeys {
+            get {
+                return ResourceManager.GetString("SettingsGlobalHotkeys", resourceCulture);
             }
         }
         
@@ -738,11 +621,11 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Joystick Gun Settings.
+        ///   Looks up a localized string similar to Disable Vanguard Warning.
         /// </summary>
-        public static string SettingsJoystickGunSettings {
+        public static string SettingsHideVanguardWarning {
             get {
-                return ResourceManager.GetString("SettingsJoystickGunSettings", resourceCulture);
+                return ResourceManager.GetString("SettingsHideVanguardWarning", resourceCulture);
             }
         }
         
@@ -756,20 +639,11 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Player 1 Gun Joystick Sensitivity.
+        ///   Looks up a localized string similar to Pause Game Key.
         /// </summary>
-        public static string SettingsP1GunJoystickSensitivity {
+        public static string SettingsPauseGameKey {
             get {
-                return ResourceManager.GetString("SettingsP1GunJoystickSensitivity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Player 2 Gun Joystick Sensitivity.
-        /// </summary>
-        public static string SettingsP2GunJoystickSensitivity {
-            get {
-                return ResourceManager.GetString("SettingsP2GunJoystickSensitivity", resourceCulture);
+                return ResourceManager.GetString("SettingsPauseGameKey", resourceCulture);
             }
         }
         
@@ -828,15 +702,6 @@ namespace TeknoParrotUi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UI Customization (Patreon).
-        /// </summary>
-        public static string SettingsUICustomization {
-            get {
-                return ResourceManager.GetString("SettingsUICustomization", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Dark Mode.
         /// </summary>
         public static string SettingsUIDarkMode {
@@ -860,69 +725,6 @@ namespace TeknoParrotUi.Properties {
         public static string SuccessfullySaved {
             get {
                 return ResourceManager.GetString("SuccessfullySaved", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Create Lobby and Launch Game.
-        /// </summary>
-        public static string TPOCreateLobby {
-            get {
-                return ResourceManager.GetString("TPOCreateLobby", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Filter by game:.
-        /// </summary>
-        public static string TPOFilter {
-            get {
-                return ResourceManager.GetString("TPOFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Game.
-        /// </summary>
-        public static string TPOGame {
-            get {
-                return ResourceManager.GetString("TPOGame", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Join Lobby and Launch Game.
-        /// </summary>
-        public static string TPOJoinLobby {
-            get {
-                return ResourceManager.GetString("TPOJoinLobby", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Lobby Name.
-        /// </summary>
-        public static string TPOLobbyName {
-            get {
-                return ResourceManager.GetString("TPOLobbyName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Players.
-        /// </summary>
-        public static string TPOPlayers {
-            get {
-                return ResourceManager.GetString("TPOPlayers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refresh Lobbies.
-        /// </summary>
-        public static string TPORefresh {
-            get {
-                return ResourceManager.GetString("TPORefresh", resourceCulture);
             }
         }
         
@@ -977,82 +779,6 @@ namespace TeknoParrotUi.Properties {
         public static string UpdaterUpdate {
             get {
                 return ResourceManager.GetString("UpdaterUpdate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TeknoParrot has detected that you have the anti-cheat system for VALORANT currently running, Riot Vanguard. Vanguard interferes with how TeknoParrot loads games and is known to cause issues! 
-        ///
-        ///It is highly recommended that you right click on the Vanguard icon in your system tray (next to the clock), and click &quot;Exit Vanguard&quot;. This will mean you cannot play VALORANT until you restart your computer, but TeknoParrot games should now launch properly.
-        ///
-        ///Click &quot;OK&quot; to continue loading TeknoParrot..
-        /// </summary>
-        public static string VanguardDetected {
-            get {
-                return ResourceManager.GetString("VanguardDetected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Verification Cancelled..
-        /// </summary>
-        public static string VerifyCancelled {
-            get {
-                return ResourceManager.GetString("VerifyCancelled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Verifying Game Integrity....
-        /// </summary>
-        public static string VerifyChecking {
-            get {
-                return ResourceManager.GetString("VerifyChecking", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Game files invalid.
-        /// </summary>
-        public static string VerifyFilesInvalid {
-            get {
-                return ResourceManager.GetString("VerifyFilesInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your game appears to have invalid files. This could be due to a bad download, bad dump, virus infection, or you have modifications installed like resolution and english patches..
-        /// </summary>
-        public static string VerifyFilesInvalidExplain {
-            get {
-                return ResourceManager.GetString("VerifyFilesInvalidExplain", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Game files valid.
-        /// </summary>
-        public static string VerifyFilesValid {
-            get {
-                return ResourceManager.GetString("VerifyFilesValid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid:.
-        /// </summary>
-        public static string VerifyInvalid {
-            get {
-                return ResourceManager.GetString("VerifyInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Valid:.
-        /// </summary>
-        public static string VerifyValid {
-            get {
-                return ResourceManager.GetString("VerifyValid", resourceCulture);
             }
         }
         

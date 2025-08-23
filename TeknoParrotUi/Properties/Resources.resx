@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AboutCredits" xml:space="preserve">
-    <value>By Reaver, NTAuthority, avail and the community</value>
-  </data>
   <data name="AddGame" xml:space="preserve">
     <value>Add Game</value>
   </data>
@@ -132,18 +129,6 @@
   <data name="DeleteGame" xml:space="preserve">
     <value>Delete Game</value>
   </data>
-  <data name="DownloaderCancelled" xml:space="preserve">
-    <value>Download Cancelled</value>
-  </data>
-  <data name="DownloaderComplete" xml:space="preserve">
-    <value>Download Complete</value>
-  </data>
-  <data name="DownloaderDownloading" xml:space="preserve">
-    <value>Downloading</value>
-  </data>
-  <data name="DownloaderError" xml:space="preserve">
-    <value>Error Downloading</value>
-  </data>
   <data name="Error" xml:space="preserve">
     <value>Error</value>
   </data>
@@ -151,7 +136,7 @@
     <value>Allowed range is 0-8191!</value>
   </data>
   <data name="ErrorAlreadyRunning" xml:space="preserve">
-    <value>TeknoParrotUI seems to already be running, want to close it?</value>
+    <value>TeknoParrotUi seems to already be running, want to close it?</value>
   </data>
   <data name="ErrorCannotParseGUID" xml:space="preserve">
     <value>Cannot parse GUID: {0}. Please check that data has the GUID value only and nothing else!</value>
@@ -176,14 +161,11 @@
   <data name="ErrorGamePathNotSet" xml:space="preserve">
     <value>Game location not set! Please set it in Game Settings.</value>
   </data>
-  <data name="ErrorMasterServerOffline" xml:space="preserve">
-    <value>Master server is offline.</value>
-  </data>
   <data name="ErrorOldTeknoParrotDirectory" xml:space="preserve">
     <value>Seems you have extracted me to the directory of old TeknoParrot. Please extract me to a new directory instead!</value>
   </data>
   <data name="FirstRun" xml:space="preserve">
-    <value>Seems like this is first time you are running TeknoParrotUi, please set emulation settings.</value>
+    <value>Seems like this is first time you are running TeknoParrotUi, please setup a version to play with.</value>
   </data>
   <data name="GameList" xml:space="preserve">
     <value>Games:</value>
@@ -251,6 +233,9 @@ Please re-extract TeknoParrot.</value>
   <data name="LibraryGameLocation2NotSet" xml:space="preserve">
     <value>Second game location not set! Please set it in Game Settings.</value>
   </data>
+  <data name="LibraryGameLocation3NotSet" xml:space="preserve">
+    <value>Third game location not set! Please set it in Game Settings.</value>
+  </data>
   <data name="LibraryGameLocationNotSet" xml:space="preserve">
     <value>Game location not set! Please set it in Game Settings.</value>
   </data>
@@ -269,30 +254,18 @@ The following files may need to be removed from the game directory, unless you k
   <data name="LibraryLaunchGame" xml:space="preserve">
     <value>LAUNCH GAME</value>
   </data>
-  <data name="LibraryMoreInfo" xml:space="preserve">
-    <value>OPEN WIKI</value>
-  </data>
   <data name="LibraryNeedsAdmin" xml:space="preserve">
-    <value>Seems like you are not running TeknoParrotUI as Administrator! The game {0} requires the UI to be running as Administrator to function properly. Continue?</value>
+    <value>Seems like you are not running TeknoParrotUi as Administrator! The game {0} requires the UI to be running as Administrator to function properly. Continue?</value>
     <comment>{0} = game name</comment>
   </data>
   <data name="LibraryNoGames" xml:space="preserve">
-    <value>You have no games set up. Do you want to add one now?</value>
+    <value>You have no Wangan version set up. Do you want to set one now?</value>
   </data>
   <data name="LibraryNoHashes" xml:space="preserve">
     <value>It appears that you are trying to verify a game that doesn't have a clean file hash list yet.</value>
   </data>
   <data name="LibraryNoInfo" xml:space="preserve">
     <value>No Game Information Available</value>
-  </data>
-  <data name="LibraryTestMenu" xml:space="preserve">
-    <value>Test Menu</value>
-  </data>
-  <data name="LibraryToggleTestMode" xml:space="preserve">
-    <value>Toggle test mode.</value>
-  </data>
-  <data name="LibraryVerifyGame" xml:space="preserve">
-    <value>VERIFY GAME</value>
   </data>
   <data name="MainAbout" xml:space="preserve">
     <value>About</value>
@@ -309,29 +282,8 @@ The following files may need to be removed from the game directory, unless you k
   <data name="MainSettings" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="MainTPOnline" xml:space="preserve">
-    <value>TeknoParrot Online</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>No</value>
-  </data>
-  <data name="PatreonBecomeAPatron" xml:space="preserve">
-    <value>Become A Patron!</value>
-  </data>
-  <data name="PatreonDeregisterKey" xml:space="preserve">
-    <value>DeRegister Patreon Key</value>
-  </data>
-  <data name="PatreonError" xml:space="preserve">
-    <value>Error from other process:</value>
-  </data>
-  <data name="PatreonMustNotBeBlank" xml:space="preserve">
-    <value>The Patreon Key must not be blank</value>
-  </data>
-  <data name="PatreonRegisterKey" xml:space="preserve">
-    <value>Register Patreon Key</value>
-  </data>
-  <data name="PatreonStatus" xml:space="preserve">
-    <value>Status:</value>
   </data>
   <data name="SettingsCheckForUpdates" xml:space="preserve">
     <value>Check for updates on launch</value>
@@ -360,17 +312,11 @@ The following files may need to be removed from the game directory, unless you k
   <data name="SettingsHideConsoleWindows" xml:space="preserve">
     <value>Hide console windows</value>
   </data>
-  <data name="SettingsJoystickGunSettings" xml:space="preserve">
-    <value>Joystick Gun Settings</value>
+  <data name="SettingsHideVanguardWarning" xml:space="preserve">
+    <value>Disable Vanguard Warning</value>
   </data>
   <data name="SettingsLoadLastPlayed" xml:space="preserve">
     <value>Load last game played on launch</value>
-  </data>
-  <data name="SettingsP1GunJoystickSensitivity" xml:space="preserve">
-    <value>Player 1 Gun Joystick Sensitivity</value>
-  </data>
-  <data name="SettingsP2GunJoystickSensitivity" xml:space="preserve">
-    <value>Player 2 Gun Joystick Sensitivity</value>
   </data>
   <data name="SettingsReverseBrake" xml:space="preserve">
     <value>Reverse Axis Brake</value>
@@ -387,42 +333,12 @@ The following files may need to be removed from the game directory, unless you k
   <data name="SettingsSto0zZone" xml:space="preserve">
     <value>Enable sTo0z Zone</value>
   </data>
-  <data name="SettingsUIColour" xml:space="preserve">
-    <value>Title colour</value>
-  </data>
-  <data name="SettingsUICustomization" xml:space="preserve">
-    <value>UI Customization (Patreon)</value>
-  </data>
   <data name="SettingsUIDarkMode" xml:space="preserve">
     <value>Dark Mode</value>
-  </data>
-  <data name="SettingsUIHolidayThemes" xml:space="preserve">
-    <value>Use a different theme on holidays</value>
   </data>
   <data name="SuccessfullySaved" xml:space="preserve">
     <value>Successfully saved {0}!</value>
     <comment>{0} = thing</comment>
-  </data>
-  <data name="TPOCreateLobby" xml:space="preserve">
-    <value>Create Lobby and Launch Game</value>
-  </data>
-  <data name="TPOFilter" xml:space="preserve">
-    <value>Filter by game:</value>
-  </data>
-  <data name="TPOGame" xml:space="preserve">
-    <value>Game</value>
-  </data>
-  <data name="TPOJoinLobby" xml:space="preserve">
-    <value>Join Lobby and Launch Game</value>
-  </data>
-  <data name="TPOLobbyName" xml:space="preserve">
-    <value>Lobby Name</value>
-  </data>
-  <data name="TPOPlayers" xml:space="preserve">
-    <value>Players</value>
-  </data>
-  <data name="TPORefresh" xml:space="preserve">
-    <value>Refresh Lobbies</value>
   </data>
   <data name="UpdaterAvailable" xml:space="preserve">
     <value>There is a new update available.</value>
@@ -443,38 +359,28 @@ The following files may need to be removed from the game directory, unless you k
   <data name="UpdaterUpdate" xml:space="preserve">
     <value>Update</value>
   </data>
-  <data name="VanguardDetected" xml:space="preserve">
-    <value>TeknoParrot has detected that you have the anti-cheat system for VALORANT currently running, Riot Vanguard. Vanguard interferes with how TeknoParrot loads games and is known to cause issues! 
-
-It is highly recommended that you right click on the Vanguard icon in your system tray (next to the clock), and click "Exit Vanguard". This will mean you cannot play VALORANT until you restart your computer, but TeknoParrot games should now launch properly.
-
-Click "OK" to continue loading TeknoParrot.</value>
-  </data>
-  <data name="VerifyCancelled" xml:space="preserve">
-    <value>Verification Cancelled.</value>
-  </data>
-  <data name="VerifyChecking" xml:space="preserve">
-    <value>Verifying Game Integrity...</value>
-  </data>
-  <data name="VerifyFilesInvalid" xml:space="preserve">
-    <value>Game files invalid</value>
-  </data>
-  <data name="VerifyFilesInvalidExplain" xml:space="preserve">
-    <value>Your game appears to have invalid files. This could be due to a bad download, bad dump, virus infection, or you have modifications installed like resolution and english patches.</value>
-  </data>
-  <data name="VerifyFilesValid" xml:space="preserve">
-    <value>Game files valid</value>
-  </data>
-  <data name="VerifyInvalid" xml:space="preserve">
-    <value>Invalid:</value>
-  </data>
-  <data name="VerifyValid" xml:space="preserve">
-    <value>Valid:</value>
-  </data>
   <data name="Warning" xml:space="preserve">
     <value>Warning</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
+  </data>
+  <data name="SettingsGlobalHotkeys" xml:space="preserve">
+    <value>Global Hot keys</value>
+  </data>
+  <data name="SettingsPauseGameKey" xml:space="preserve">
+    <value>Pause Game Key</value>
+  </data>
+  <data name="SettingsExitGameKey" xml:space="preserve">
+    <value>Exit Game Key</value>
+  </data>
+  <data name="SettingsUIColour" xml:space="preserve">
+    <value>Title colour</value>
+  </data>
+  <data name="MainDwPaTool" xml:space="preserve">
+    <value>PA Tool</value>
+  </data>
+  <data name="SettingsUIHolidayThemes" xml:space="preserve">
+    <value>Use a different theme on holidays</value>
   </data>
 </root>
